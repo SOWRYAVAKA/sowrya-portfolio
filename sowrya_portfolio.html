@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sowrya Vaka - Data Analyst Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            animation: fadeInDown 1s;
+        }
+
+        header p {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+
+        .contact-info a:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #764ba2;
+        }
+
+        /* Sections */
+        section {
+            background: white;
+            margin: 40px auto;
+            padding: 60px 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            animation: fadeIn 1s;
+        }
+
+        section h2 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* About */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+
+        /* Experience */
+        .experience-item {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .experience-item h3 {
+            color: #333;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .experience-meta {
+            color: #666;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .experience-item ul {
+            margin-left: 20px;
+            margin-top: 15px;
+        }
+
+        .experience-item li {
+            margin-bottom: 10px;
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .project-card {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 10px;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+            border-color: #667eea;
+        }
+
+        .project-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .project-tools {
+            color: #764ba2;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .skill-category {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 8px;
+            border-top: 3px solid #667eea;
+        }
+
+        .skill-category h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .skill-category ul {
+            list-style: none;
+        }
+
+        .skill-category li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .skill-category li:last-child {
+            border-bottom: none;
+        }
+
+        /* Education */
+        .education-item {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .education-item h3 {
+            color: #333;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .gpa {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        /* Certifications */
+        .cert-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cert-item {
+            background: #f9f9f9;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #764ba2;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            section {
+                padding: 40px 20px;
+            }
+            
+            section h2 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Vaka Sowrya Mohana Chandra</h1>
+            <p>Data Analyst | .NET Developer | Problem Solver</p>
+            <div class="contact-info">
+                <a href="mailto:sowryavaka@gmail.com">📧 sowryavaka@gmail.com</a>
+                <a href="tel:+919515583106">📱 +91 9515583106</a>
+                <a>📍 Hyderabad, India</a>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section id="about">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <p>I am a passionate Data Analyst and developer seeking challenging opportunities within reputable organizations that foster continuous learning. With hands-on experience in data analytics, visualization, and web development, I strive to leverage my skills to drive meaningful insights and solutions that contribute to organizational success.</p>
+                <p>My expertise spans across data cleaning, visualization tools like Power BI and Tableau, and programming languages including Python, SQL, and .NET technologies. I'm committed to continuous improvement and applying innovative approaches to solve complex business problems.</p>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2>Professional Experience</h2>
+            
+            <div class="experience-item">
+                <h3>Data Analyst Intern</h3>
+                <div class="experience-meta">
+                    Tata Consultancy Services (TCS) | April 2025 – June 2025 | Hyderabad, India
+                </div>
+                <ul>
+                    <li>Worked on real-world data applying knowledge in practical scenarios with large datasets</li>
+                    <li>Performed extensive data cleaning using NumPy in Python to ensure data accuracy and reliability</li>
+                    <li>Created interactive visualizations using Power BI, Matplotlib, and Seaborn to identify trends, patterns, and key business insights</li>
+                    <li>Developed predictive models and visualization tools to identify high-risk areas and prioritize intervention efforts for sustainable vegetation control practices</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <h3>.NET Developer</h3>
+                <div class="experience-meta">
+                    Hindustan Aeronautics Limited | October 2024 - November 2024 | Hyderabad, India
+                </div>
+                <ul>
+                    <li>Developed a Web Portal for Secure and Efficient Customs Data Processing</li>
+                    <li>Implemented solutions using .NET, Oracle Databases, and PL/SQL</li>
+                    <li>Ensured data security and processing efficiency in customs operations</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>Featured Projects</h2>
+            
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Online Health Monitoring System</h3>
+                    <div class="project-tools">Web Technologies, SQL</div>
+                    <p>Designed and deployed a real-time health monitoring platform integrating wearable sensors and data analytics to track vital signs. Built using HTML, CSS, and SQL databases to ensure proactive healthcare management and real-time monitoring capabilities.</p>
+                    <p style="margin-top: 10px; color: #666; font-size: 0.9em;">📅 March 2024</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>End to End Cricket Data Analytics</h3>
+                    <div class="project-tools">Web Scraping, Python, Pandas, Power BI</div>
+                    <p>Built a comprehensive cricket analytics project that scrapes match and player statistics using Python. Cleaned and transformed data with Pandas, then created interactive Power BI dashboards to visualize insights effectively. Enhanced skills in data manipulation, visualization, and storytelling.</p>
+                    <p style="margin-top: 10px; color: #666; font-size: 0.9em;">📅 January 2025</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>Ola Ride Data Analytics</h3>
+                    <div class="project-tools">Python, Pandas, NumPy, Matplotlib, Seaborn, SQL, Power BI</div>
+                    <p>Collected, cleaned, and analyzed ride data to identify trends in demand, pricing, and driver performance. Built interactive Power BI dashboards for business insights and optimized trip allocation and fare pricing models to improve operational efficiency.</p>
+                    <p style="margin-top: 10px; color: #666; font-size: 0.9em;">📅 February 2025</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Technical Skills</h2>
+            
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Programming Languages</h3>
+                    <ul>
+                        <li>Python</li>
+                        <li>C</li>
+                        <li>Java (Intermediate)</li>
+                        <li>C++ (Basics)</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Web Technologies</h3>
+                    <ul>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>.NET</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Database Systems</h3>
+                    <ul>
+                        <li>SQL</li>
+                        <li>Oracle SQL</li>
+                        <li>PL/SQL</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Data Science & Analytics</h3>
+                    <ul>
+                        <li>Advanced Excel</li>
+                        <li>Statistics</li>
+                        <li>Data Analytics</li>
+                        <li>Pandas</li>
+                        <li>NumPy</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Visualization Tools</h3>
+                    <ul>
+                        <li>Power BI</li>
+                        <li>Tableau</li>
+                        <li>Matplotlib</li>
+                        <li>Seaborn</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Other Tools</h3>
+                    <ul>
+                        <li>Microsoft Office Suite</li>
+                        <li>Web Scraping</li>
+                        <li>Machine Learning</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2>Education</h2>
+            
+            <div class="education-item">
+                <h3>B.Tech in Computer Science Engineering</h3>
+                <p style="color: #667eea; font-weight: 600; margin: 10px 0;">Specialization in Data Science</p>
+                <p>Hyderabad Institute of Technology and Management</p>
+                <p style="color: #666; margin: 10px 0;">September 2021 - June 2025 | Hyderabad, India</p>
+                <span class="gpa">GPA: 7.8/10.00</span>
+            </div>
+        </section>
+
+        <section id="certifications">
+            <h2>Certifications & Achievements</h2>
+            
+            <div class="cert-list">
+                <div class="cert-item">
+                    <strong>Internship at Hindustan Aeronautics Limited</strong>
+                    <p style="color: #666; margin-top: 5px;">October 2024 – November 2024</p>
+                </div>
+                <div class="cert-item">
+                    <strong>Internship at Embrizon Technologies Pvt. Ltd</strong>
+                    <p style="color: #666; margin-top: 5px;">May 2024 – July 2024</p>
+                </div>
+                <div class="cert-item">
+                    <strong>Participation in Novathon</strong>
+                    <p style="color: #666; margin-top: 5px;">August 2024</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px; text-align: center; padding: 30px; background: #f9f9f9; border-radius: 8px;">
+                <h3 style="color: #667eea; margin-bottom: 15px;">Additional Information</h3>
+                <p><strong>Languages:</strong> English (Intermediate), Telugu (Expert), Hindi (Moderate)</p>
+                <p style="margin-top: 10px;"><strong>Interests:</strong> Playing Badminton, Listening to Music, Problem Solving, Learning New Things</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Vaka Sowrya Mohana Chandra. All rights reserved.</p>
+            <p style="margin-top: 10px;">Built with passion for data and innovation</p>
+        </div>
+    </footer>
+</body>
+</html>
